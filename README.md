@@ -17,15 +17,19 @@ window.addEventListener('message', function intercept(event) {
 
   if (!data?.wappalyzer?.technologies) return
 
-  const payload = data.wappalyzer.technologies.flatMap(({ name, chains }) =>
-    chains.flatMap(chain => [
-      { name, chain, value: true },
-      { name, chain, value: 'true' },
-    ])
-  )
+  const payload = data.wappalyzer.technologies
+    .filter(({ chains }) => chains?.length)
+    .flatMap(({ name, chains }) =>             
+      chains.flatMap(chain => [
+        { name, chain, value: true },
+        { name, chain, value: 'true' },
+        { name, chain, value: [] },
+        { name, chain, value: 1 },
+      ])                                       
+    )
 
   window.postMessage({ wappalyzer: { js: payload } }, '*')
-}, { once: true })
+})
 </script>
 </body>
 </html>
